@@ -1,0 +1,14 @@
+{
+  "name": "apex-plugin-analysis-assetclass",
+  "owner": {
+    "name": "Apex Investment Research",
+    "email": "contact@altbridge.com"
+  },
+  "plugins": [
+    {
+      "name": "apex-analysis-assetclass",
+      "source": "./plugin",
+      "description": "Macro regime classification and 18 asset class analysis for strategic asset allocation. Produces CMAs, historical statistics, signals, and covariance matrix for use by strategy-saa plugin."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "apex-analysis-assetclass",
+  "version": "1.0.0",
+  "description": "Macro regime classification and 18 asset class capital market assumption analysis for strategic asset allocation. Covers 6 equity, 8 fixed income, 3 real asset, and 1 cash asset class via FMP API data.",
+  "author": {
+    "name": "Apex Investment Research",
+    "email": "contact@altbridge.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/AltbridgeInc/apex-plugin-analysis-assetclass",
+  "repository": "https://github.com/AltbridgeInc/apex-plugin-analysis-assetclass",
+  "keywords": ["finance", "investment", "asset-allocation", "macroeconomics", "fmp", "cma", "covariance", "saa"]
+}
