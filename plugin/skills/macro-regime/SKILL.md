@@ -19,8 +19,8 @@ Classify the current macroeconomic environment into one of four regimes by scori
 - Web search for current PMI readings, Fed guidance, LEIs, and macro narrative context
 
 **Outputs:**
-- `.analysis/saa/{DATE}/macro/macro-view.json` — structured regime JSON (schema below)
-- `.analysis/saa/{DATE}/macro/macro-regime.md` — narrative report with regime reasoning
+- `.db/analysis/assetclass/{DATE}/macro/macro-view.json` — structured regime JSON (schema below)
+- `.db/analysis/assetclass/{DATE}/macro/macro-regime.md` — narrative report with regime reasoning
 
 ---
 
@@ -39,7 +39,7 @@ Classify the current macroeconomic environment into one of four regimes by scori
 
 ### Step 1: Load Data from Scripts
 
-Run `fetch-macro-data.py` to populate `.data/saa/{DATE}/macro/`. Then read:
+Run `fetch-macro-data.py` to populate `.db/data/saa/{DATE}/macro/`. Then read:
 - `macro-indicators.json` — GDP YoY, CPI YoY, core CPI, fed funds rate, unemployment, industrial production
 - `treasury-rates.json` — yield curve for spread calculations
 - Derive: yield curve slope (10Y – 3M), breakeven inflation (if TIPS available), credit spreads, SPY 12M momentum

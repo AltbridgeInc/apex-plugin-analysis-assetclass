@@ -27,7 +27,7 @@ SAA_DATE={YYYYMMDD}
 
 ### Step 2 — Check for Existing Output
 
-Check if `.analysis/saa/{DATE}/macro/macro-view.json` already exists.
+Check if `.db/analysis/assetclass/{DATE}/macro/macro-view.json` already exists.
 
 If it exists and contains a `"date"` field matching today or the specified date, print:
 ```
@@ -50,7 +50,7 @@ This fetches:
 - Treasury yield curve (5 years of data)
 - SPY 12-month price return
 
-Verify the output files exist in `.data/saa/{DATE}/macro/`.
+Verify the output files exist in `.db/data/saa/{DATE}/macro/`.
 
 ### Step 4 — Invoke Macro Analyst Agent
 
@@ -63,7 +63,7 @@ Invoke the `macro-analyst` agent. The agent will:
 
 ### Step 5 — Print Regime Summary
 
-After the agent completes, read `.analysis/saa/{DATE}/macro/macro-view.json` and print:
+After the agent completes, read `.db/analysis/assetclass/{DATE}/macro/macro-view.json` and print:
 
 ```
 MACRO REGIME CLASSIFICATION — {DATE}
@@ -78,18 +78,18 @@ Key rates:   FFR {fed_funds}% | 10Y {us_10y}% | IG {ig_spread*100:.0f}bps | HY {
 
 Base case: {base_case}
 
-Output: .analysis/saa/{DATE}/macro/
+Output: .db/analysis/assetclass/{DATE}/macro/
 ```
 
 ## Output Files
 
 | File | Description |
 |------|-------------|
-| `.data/saa/{DATE}/macro/macro-indicators.json` | FMP economic indicator data |
-| `.data/saa/{DATE}/macro/treasury-rates.json` | FMP treasury yield curve data |
-| `.data/saa/{DATE}/macro/spy-prices.json` | SPY 13M price history |
-| `.analysis/saa/{DATE}/macro/macro-view.json` | Structured regime output |
-| `.analysis/saa/{DATE}/macro/macro-regime.md` | Narrative regime report |
+| `.db/data/saa/{DATE}/macro/macro-indicators.json` | FMP economic indicator data |
+| `.db/data/saa/{DATE}/macro/treasury-rates.json` | FMP treasury yield curve data |
+| `.db/data/saa/{DATE}/macro/spy-prices.json` | SPY 13M price history |
+| `.db/analysis/assetclass/{DATE}/macro/macro-view.json` | Structured regime output |
+| `.db/analysis/assetclass/{DATE}/macro/macro-regime.md` | Narrative regime report |
 
 ## Notes
 

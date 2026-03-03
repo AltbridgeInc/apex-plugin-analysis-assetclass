@@ -35,7 +35,7 @@ Set `SAA_DATE={DATE}`.
 
 ### Step 2 — Check Prerequisites
 
-Verify `.analysis/saa/{DATE}/macro/macro-view.json` exists.
+Verify `.db/analysis/assetclass/{DATE}/macro/macro-view.json` exists.
 
 If not, print:
 ```
@@ -68,7 +68,7 @@ Then print the output location.
 
 ## Output Files (per slug)
 
-All files written to `.analysis/saa/{DATE}/asset-classes/{slug}/`:
+All files written to `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/`:
 
 | File | Description |
 |------|-------------|
@@ -81,5 +81,5 @@ All files written to `.analysis/saa/{DATE}/asset-classes/{slug}/`:
 ## Notes
 
 - Multiple slugs are processed sequentially (not in parallel) to manage API rate limits
-- If price data is already cached in `.data/saa/{DATE}/prices/{slug}-monthly.json`, it will not be re-fetched
+- If price data is already cached in `.db/data/saa/{DATE}/prices/{slug}-monthly.json`, it will not be re-fetched
 - If CMA inputs (dividend yield, P/E, etc.) are not available via web search, defaults from the CMA scripts will be used and noted

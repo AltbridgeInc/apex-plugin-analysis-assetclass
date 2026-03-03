@@ -7,7 +7,7 @@ description: Capital Market Assumption building-block methodology for all three 
 
 ## Purpose
 
-Produce forward-looking Capital Market Assumptions (CMAs) for each asset class using a building-block methodology. CMAs are the primary output consumed by the strategy-saa plugin for portfolio construction.
+Produce forward-looking Capital Market Assumptions (CMAs) for each asset class using a building-block methodology. CMAs are the primary output consumed by the pm-saa plugin for portfolio construction.
 
 **Horizon:** 3 years (primary). 5-year and 10-year variants are noted where relevant.
 
@@ -16,13 +16,13 @@ Produce forward-looking Capital Market Assumptions (CMAs) for each asset class u
 ## Contract
 
 **Inputs:**
-- `.analysis/saa/{DATE}/macro/macro-view.json` — regime, rates, financial conditions
-- `.analysis/saa/{DATE}/asset-classes/{slug}/historical-stats.json` — historical vol, Sharpe
-- `.analysis/saa/{DATE}/asset-classes/{slug}/signals.json` — composite signal direction
+- `.db/analysis/assetclass/{DATE}/macro/macro-view.json` — regime, rates, financial conditions
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/historical-stats.json` — historical vol, Sharpe
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/signals.json` — composite signal direction
 - Web search for current yield, spread, P/E, dividend yield data as needed per script
 
 **Outputs:**
-- `.analysis/saa/{DATE}/asset-classes/{slug}/cma.json`
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/cma.json`
 
 ---
 

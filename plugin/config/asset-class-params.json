@@ -1,0 +1,496 @@
+{
+  "asset_classes": [
+    {
+      "slug": "us-large-cap",
+      "etf_ticker": "SPY",
+      "etf_name": "SPDR S&P 500 ETF Trust",
+      "category": "Equities — US Large Cap",
+      "benchmark": "S&P 500",
+      "macro_sensitivity": "High growth sensitivity; moderate inflation sensitivity; negative duration",
+      "role_in_portfolio": "Core equity risk exposure; most liquid and diversified US equity position",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "SPY / S&P 500 fund flows (last 3 months), AAII sentiment, put/call ratio",
+        "Forward P/E (consensus; search 'S&P 500 forward P/E'), Shiller CAPE, earnings yield vs 10Y Treasury",
+        "S&P 500 dividend yield (TTM)",
+        "Consensus 3-year EPS growth estimate",
+        "Current forward P/E and 20-year historical average P/E"
+      ],
+      "step1_macro_notes": "In expansion, US large cap is typically the core overweight. In late-cycle, valuations compress and quality factors outperform. In recession, it leads the selloff. In recovery, it lags small caps and EM.",
+      "step6_focus": "Concentration risk, earnings yield vs bond yield, breadth, Fed sensitivity",
+      "key_considerations": [
+        "Concentration risk: The S&P 500 is increasingly concentrated in mega-cap tech. Mega-cap forward P/E multiples drive the index more than earnings fundamentals. Account for this when assessing valuation signals.",
+        "The earnings yield vs bond yield spread is the most important valuation signal for US large cap in a high-rate environment. When the 10Y yield is close to or above the earnings yield, equities lose their relative value advantage.",
+        "Breadth matters. A rising index with deteriorating breadth (few stocks participating) is a late-cycle warning. Check advance-decline data if available.",
+        "Fed sensitivity is asymmetric. Rate cuts are more powerful for growth stocks (within the index) than for value. A cutting Fed is generally bullish for the index overall."
+      ],
+      "data_start_note": null
+    },
+    {
+      "slug": "us-small-cap",
+      "etf_ticker": "IWM",
+      "etf_name": "iShares Russell 2000 ETF",
+      "category": "Equities — US Small Cap",
+      "benchmark": "Russell 2000",
+      "macro_sensitivity": "Very high growth sensitivity; high rate sensitivity (floating-rate debt); strong domestic demand exposure",
+      "role_in_portfolio": "Cyclical / growth tilt; high return potential with higher volatility; diversifier vs large cap",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "IWM fund flows, Russell 2000 positioning",
+        "Russell 2000 P/E, P/B; compare vs historical averages and vs large cap premium/discount",
+        "High-yield credit conditions as a proxy (small caps are correlated with HY)",
+        "Russell 2000 dividend yield, 3Y consensus earnings growth, current and historical P/E"
+      ],
+      "step1_macro_notes": "Small cap is particularly sensitive to: growth score (highly cyclical), financial conditions (many small caps carry floating-rate debt — tighter conditions hit harder), monetary policy direction (rate cuts are a major tailwind; hikes are a significant headwind). Regime: expansion/recovery = strongly positive; late-cycle = neutral to negative; recession = strongly negative.",
+      "step6_focus": "Relative value vs large cap, interest rate sensitivity (floating-rate debt), earnings quality, domestic vs international revenue mix",
+      "key_considerations": [
+        "Rate sensitivity is the key risk. A large share of Russell 2000 companies carry floating-rate debt. Rising rates compress margins directly. This is different from the duration-driven rate sensitivity of fixed income.",
+        "Profitability mix. The Russell 2000 contains many unprofitable companies. In a credit tightening cycle, zombie companies face refinancing risk. This amplifies downside vs large cap.",
+        "Recovery outperformance. Small cap is historically the strongest performer in early recovery cycles (typically +35-40% in the first 12 months post-trough). In a recovery regime, this is the highest-conviction overweight.",
+        "Relative valuation matters. Check the small/large cap P/E ratio. When small caps trade at a discount to large caps on a P/E basis, mean reversion is a tailwind."
+      ],
+      "data_start_note": "IWM data starts May 2000"
+    },
+    {
+      "slug": "us-growth",
+      "etf_ticker": "IVW",
+      "etf_name": "iShares S&P 500 Growth ETF",
+      "category": "Equities — US Growth",
+      "benchmark": "S&P 500 Growth Index",
+      "macro_sensitivity": "Very high rate sensitivity (long-duration equity); benefits from falling rates; moderate growth sensitivity",
+      "role_in_portfolio": "Return maximizer in falling-rate / expansion environments; significant tech/AI concentration",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "Tech/AI momentum: sector rotation into or out of tech",
+        "IVW forward P/E; Magnificent 7 / mega-cap tech concentration",
+        "Growth ETF fund flows; retail vs institutional positioning",
+        "IVW dividend yield (very low, ~0.5%), 3Y consensus tech/growth EPS growth, current and 10-year average P/E for S&P 500 Growth"
+      ],
+      "step1_macro_notes": "Growth equities are long-duration assets — their value is concentrated in future cash flows. Cutting cycle + expansion = strongly positive. Hiking cycle = strongly negative. Late-cycle (restrictive real rates) = negative to neutral. Financial conditions looseness supports growth multiples.",
+      "step6_focus": "Rate sensitivity analysis, AI/tech concentration, valuation vs historical and vs value",
+      "key_considerations": [
+        "Mega-cap concentration. IVW is heavily concentrated in 5-10 mega-cap tech names. This concentration amplifies both upside and downside.",
+        "Duration analogy. Think of growth stocks as long-duration bonds. In a rising-rate environment, they reprice lower like long bonds. A 100 bps rate rise can cut the P/E multiple by 2-4 turns on a discounted cash flow basis.",
+        "AI narrative is a real but uncertain variable. If AI productivity gains materialize, earnings growth could exceed consensus substantially. If AI monetization disappoints, the premium P/E is at risk.",
+        "Low dividend yield is structural. Growth companies reinvest — the income component is negligible. The total return is almost entirely capital gains driven.",
+        "2022 stress test. Growth fell ~30% in 2022 while value fell ~10%. This asymmetric drawdown should be reflected in scenario analysis."
+      ],
+      "data_start_note": null
+    },
+    {
+      "slug": "us-value",
+      "etf_ticker": "IVE",
+      "etf_name": "iShares S&P 500 Value ETF",
+      "category": "Equities — US Value",
+      "benchmark": "S&P 500 Value Index",
+      "macro_sensitivity": "Moderate growth sensitivity; benefits from rising rates (financial sector weight); inflation partially beneficial",
+      "role_in_portfolio": "Defensive equity tilt; higher income yield; diversifier vs growth within US equity",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "IVE vs IVW 6M/12M relative return (value factor momentum)",
+        "Sector composition: financials, energy, healthcare percentage in IVE",
+        "P/B ratio of S&P 500 Value vs historical average; relative P/E vs growth",
+        "IVE dividend yield (typically higher than S&P 500), consensus earnings growth, P/E vs historical average"
+      ],
+      "step1_macro_notes": "US Value benefits from: rising rates (financials, energy), late-cycle / higher inflation (energy, materials), and recovery phases when beaten-down value sectors lead. Late-cycle / inflation rising = positive for value. Recovery = positive. Expansion with falling rates = negative relative to growth.",
+      "step6_focus": "Value vs growth dynamics, sector exposures, income return component",
+      "key_considerations": [
+        "Value/growth rotation is highly macro-driven. Rising rates are the single biggest tailwind for value relative to growth (lower discount rate benefit for near-term cash flows). In a rate-cutting cycle, growth tends to reassert dominance.",
+        "High dividend yield is structural. IVE carries roughly 2x the dividend yield of IVW. This is a return component that compounds over time — especially meaningful in a 3-year forward horizon.",
+        "Sector risk: Value concentration in financials and energy creates idiosyncratic risks. A banking crisis or oil price collapse disproportionately hurts value indices.",
+        "Value as a late-cycle buffer. In late-cycle, value often holds up better than growth because of lower P/E and higher free cash flow — companies have less to lose from multiple compression."
+      ],
+      "data_start_note": "IVE data starts May 2000"
+    },
+    {
+      "slug": "intl-developed",
+      "etf_ticker": "EFA",
+      "etf_name": "iShares MSCI EAFE ETF",
+      "category": "Equities — International Developed",
+      "benchmark": "MSCI EAFE (Europe, Australasia, Far East)",
+      "macro_sensitivity": "Global growth sensitive; USD headwind/tailwind dominant; European economic cycle exposure",
+      "role_in_portfolio": "Geographic diversification; lower valuation vs US; higher dividend yield",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "MSCI EAFE forward P/E vs S&P 500 (typical discount is 20-30%); is the gap unusually wide?",
+        "EUR/USD, GBP/USD, JPY/USD trends; DXY 6M trend",
+        "European/Japanese economy: ECB and BOJ policy direction; PMIs for Europe and Japan",
+        "EFA fund flows",
+        "MSCI EAFE dividend yield (typically 3-4%), consensus earnings growth in local currency, forward P/E vs historical"
+      ],
+      "step1_macro_notes": "International developed equities add USD/EUR/JPY currency exposure. Key factors: DXY trend (falling dollar = tailwind), global vs US growth differential, European and Japanese monetary policy divergence, valuations relative to US.",
+      "step6_focus": "Valuation discount to US, currency impact, European economic risks, Japan structural reform progress",
+      "key_considerations": [
+        "Currency is the wildcard. A strong USD can wipe out 5-10% of local returns for USD-based investors. Model this explicitly.",
+        "Cheap doesn't mean a catalyst. International developed has traded at a discount to US equities for a decade. A valuation discount alone is not a sufficient catalyst — identify what would close the gap.",
+        "European policy risk. ECB policy, energy security, and geopolitical risk (Russia/Ukraine proximity) are ongoing structural headwinds for European equities.",
+        "Japan is idiosyncratic. BOJ policy normalization could be a significant factor — yen appreciation from ultra-loose policy exit would be a headwind to EFA returns for USD investors even if Japanese equities rally in local terms.",
+        "Higher dividend yield. European companies pay out more in dividends. The income component of the building block is materially higher than for US equities."
+      ],
+      "data_start_note": "EFA starts August 2001"
+    },
+    {
+      "slug": "emerging-markets",
+      "etf_ticker": "EEM",
+      "etf_name": "iShares MSCI Emerging Markets ETF",
+      "category": "Equities — Emerging Markets",
+      "benchmark": "MSCI Emerging Markets",
+      "macro_sensitivity": "Very high growth sensitivity; strong USD is a structural headwind; China dominates the index",
+      "role_in_portfolio": "High-return / high-risk satellite position; geographic and earnings growth diversification",
+      "cma_builder_type": "equity",
+      "cma_script_args": "--dividend-yield {VALUE} --earnings-growth {VALUE} --current-pe {VALUE} --target-pe {VALUE}",
+      "web_search_queries": [
+        "MSCI China performance, Politburo economic stimulus announcements, tech regulation updates",
+        "DXY trend; EM FX basket (CNY, INR, BRL, KRW) recent moves",
+        "EM fund flows (significant factor — hot money exits quickly in risk-off)",
+        "MSCI EM forward P/E vs historical and vs US discount",
+        "Commodity linkage for commodity-exporting EM (Brazil, Saudi Arabia) — commodity price trend",
+        "MSCI EM dividend yield, consensus earnings growth, P/E vs historical average"
+      ],
+      "step1_macro_notes": "EM equities are the most macro-sensitive equity category. Strong global growth = tailwind. Falling USD = significant tailwind (reduces EM dollar-debt burden; EM FX appreciates). Rising real US rates = headwind. Commodity price cycles affect EM differently.",
+      "step6_focus": "China risk, USD sensitivity, political/governance risk premium, commodity cycle linkage",
+      "key_considerations": [
+        "China concentration is a known risk. EEM is ~25-30% China. Chinese regulatory interventions and geopolitical risk (Taiwan) represent concentrated country risk that is not diversifiable within EM.",
+        "USD is EM's primary macro driver. More than any other factor, a strong/weak USD determines EM performance for USD-based investors. A weakening dollar cycle is the single most reliable EM tailwind.",
+        "Governance and rule-of-law risk. EM markets carry political risk premia that are hard to quantify but real. Include this in the risk section of analysis.md.",
+        "Recovery cycle is spectacular. EM historically leads recoveries with the highest returns of any asset class in the 12-18 months post-trough. When the regime turns to recovery, EM is the highest-conviction upside bet.",
+        "Liquidity risk. In risk-off episodes, EM ETFs can trade at significant discounts to NAV. This is a practical portfolio management concern."
+      ],
+      "data_start_note": "EEM starts April 2003. Note: EEM has had significant country weight changes — China, Taiwan, India composition has shifted substantially over time."
+    },
+    {
+      "slug": "reits",
+      "etf_ticker": "VNQ",
+      "etf_name": "Vanguard Real Estate ETF",
+      "category": "Real Assets — REITs",
+      "benchmark": "MSCI US Investable Market Real Estate 25/50 Index",
+      "macro_sensitivity": "High rate sensitivity (cap rate compression/expansion); inflation partially beneficial (rental growth); income yield focused",
+      "role_in_portfolio": "Real estate exposure without direct ownership; income + real asset inflation hedge",
+      "cma_builder_type": "real-assets",
+      "cma_script_args": "--cap-rate {NAREIT_CAP_RATE} --noi-growth {CONSENSUS_NOI_GROWTH}",
+      "web_search_queries": [
+        "NAREIT cap rate data (current average cap rate by property type)",
+        "VNQ dividend yield (current)",
+        "REIT price-to-NAV discount/premium",
+        "REIT same-store NOI growth consensus 2025",
+        "Office REIT occupancy (structural headwind from remote work)",
+        "Data center and industrial REIT demand (structural tailwinds)"
+      ],
+      "step1_macro_notes": "REITs are heavily influenced by: 10Y Treasury yield (cap rate spread compression/expansion), inflation (rental income tends to grow with inflation — positive), credit conditions (REIT refinancing risk when credit is tight), property cycle (supply/demand by sector: office, industrial, residential, data center). A rising rate environment (without strong economic growth) is the worst case for REITs.",
+      "step6_focus": "Cap rate vs Treasury spread, property sector mix (diversified vs office drag), dividend yield, inflation linkage",
+      "key_considerations": [
+        "Cap rate vs Treasury spread is the valuation anchor. When cap rates exceed 10Y yields by 200+ bps, REITs are attractively valued. When the spread compresses below 100 bps, REITs are expensive (2021 environment).",
+        "Structural winners/losers. Office REITs face permanent demand destruction from remote work. Industrial, data center, and residential are structural growth stories. VNQ's mix matters — check the current sector weights.",
+        "Price/NAV discount. When VNQ trades below its underlying property NAV, it's buying real estate at a discount. This is a mean-reverting signal.",
+        "Inflation hedge is real but imperfect. Rental escalation clauses provide inflation protection, but the cap rate expansion from higher rates offsets this in the short term. Over 3-5 years, rental growth compounds and the inflation hedge kicks in.",
+        "Dividend yield is meaningful. VNQ yields ~4-5% — this income component is a significant part of the total return building block."
+      ],
+      "data_start_note": "VNQ starts September 2004"
+    },
+    {
+      "slug": "commodities",
+      "etf_ticker": "DJP",
+      "etf_name": "iPath Bloomberg Commodity Index Total Return ETN",
+      "category": "Real Assets — Commodities",
+      "benchmark": "Bloomberg Commodity Index Total Return",
+      "macro_sensitivity": "Late-cycle inflation driver; supply/demand fundamentals; roll yield is significant return component",
+      "role_in_portfolio": "Inflation hedge; late-cycle portfolio protection; diversification from financial assets",
+      "cma_builder_type": "real-assets",
+      "cma_script_args": "--roll-yield {ESTIMATED_ROLL_YIELD}",
+      "web_search_queries": [
+        "Oil price (WTI) — energy dominates Bloomberg Commodity Index",
+        "Agricultural commodity prices (corn, wheat, soybeans)",
+        "Metals: copper (global growth indicator), aluminum",
+        "WTI crude oil futures curve (backwardation or contango)",
+        "OPEC+ production policy",
+        "DXY trend (USD direction for commodity prices)",
+        "China commodity demand outlook"
+      ],
+      "step1_macro_notes": "Commodities are the strongest performer in late-cycle and inflationary regimes. Rising inflation (CPI > 3%) = commodities as inflation hedge. Global growth acceleration = demand-side tailwind. Futures curve shape (backwardation vs contango) is the roll yield determinant. USD direction: weaker USD = commodity tailwind. DJP tracks a broad basket: energy (~30%), agriculture (~28%), metals (~20%), livestock.",
+      "step6_focus": "Roll yield environment, energy market dynamics, late-cycle inflation hedge role, China demand",
+      "key_considerations": [
+        "Roll yield is the structural return drag. In normal markets (contango), commodity futures roll at a loss as the near-month contract rolls to a higher-priced future contract. This drag has historically been -2 to -4% per year. However, supply shortages (backwardation) can flip this to a tailwind.",
+        "Late-cycle is the sweet spot. Commodities historically return +10-15% in late-cycle periods when inflation is rising and supply is constrained. This is the primary regime-based use case.",
+        "Diversification when financial assets struggle. In a high-inflation, rising-rate environment where both stocks and bonds underperform, commodities are one of the few assets that can deliver positive real returns.",
+        "Energy dominance. Energy is ~30% of DJP. An oil price collapse (OPEC+ supply surge) can devastate the index regardless of metals and agricultural performance.",
+        "DJP is an ETN. Unlike an ETF, it has Barclays counterparty risk. Consider DJP vs PDBC or DBC as alternatives in the underlying portfolio; for analysis, treat them as equivalent to the benchmark.",
+        "Commodity supply cycles are long. Investment cycles in mining and energy take years. Supply shortages that emerge today can persist for 3-5 years — which fits the 3-year CMA horizon well."
+      ],
+      "data_start_note": "DJP starts October 2006. Note: this is an ETN (exchange-traded note), not an ETF — it carries Barclays credit risk (counterparty risk)."
+    },
+    {
+      "slug": "gold",
+      "etf_ticker": "GLD",
+      "etf_name": "SPDR Gold Shares",
+      "category": "Real Assets — Gold",
+      "benchmark": "Spot gold price (LBMA Gold Price)",
+      "macro_sensitivity": "High sensitivity to real interest rates and USD; inflation hedge; geopolitical risk premium",
+      "role_in_portfolio": "Tail-risk hedge; inflation hedge; store of value; portfolio diversifier",
+      "cma_builder_type": "real-assets",
+      "cma_script_args": "",
+      "web_search_queries": [
+        "10Y TIPS yield (real rate — primary driver)",
+        "Gold price (current spot); 52-week high and low",
+        "Central bank gold purchases (World Gold Council data)",
+        "Gold futures COT net long position (CFTC COT report)",
+        "Dollar (DXY) 6M trend",
+        "Geopolitical risk environment"
+      ],
+      "step1_macro_notes": "Gold is primarily driven by: 1) Real interest rates (TIPS yield) — dominant driver. Negative real rates = strong tailwind; positive real rates = headwind. 2) USD direction — inverse relationship. 3) Inflation — gold is an inflation hedge but real rates already capture this. 4) Geopolitical risk and central bank demand — 2022-2025 unprecedented central bank buying has partially de-coupled gold from the real rate relationship. Read from macro-view.json: tips_10y_real, cpi_yoy, dxy_12m_change, monetary_policy.direction.",
+      "step6_focus": "Real rate sensitivity, post-2022 central bank demand shift, gold vs TIPS as inflation hedges, portfolio role",
+      "key_considerations": [
+        "The 2022-2025 central bank demand shift. Emerging market central banks (China, India, Turkey, Poland) have been accumulating gold at record pace since 2022 as a USD reserve diversification strategy. This structural demand may have partially broken the traditional gold-real rate relationship. Acknowledge this explicitly.",
+        "Gold pays no yield. The 'carry' on gold is negative (storage costs ~0.4-0.5% per year via GLD expense ratio). All return comes from price appreciation. In a high real rate environment, this makes gold costly to hold vs yielding alternatives.",
+        "Non-linear geopolitical premium. In tail risk events (wars, banking crises, currency crises), gold can spike 15-30% quickly. This optionality is a core portfolio benefit that doesn't show up in normal-period return forecasts.",
+        "Gold vs TIPS as inflation hedge. TIPS are a more direct inflation hedge (guaranteed real return). Gold is a broader store-of-value hedge with more uncertainty. In a high-inflation regime, both can work; in a deflation regime, TIPS outperform gold.",
+        "Real rate sensitivity has a direction. Gold is most sensitive to the *change* in real rates, not the level. Even at 2% TIPS yields, gold can perform well if real rates are falling."
+      ],
+      "data_start_note": "GLD starts November 2004"
+    },
+    {
+      "slug": "cash",
+      "etf_ticker": "BIL",
+      "etf_name": "SPDR Bloomberg 1-3 Month T-Bill ETF",
+      "category": "Cash",
+      "benchmark": "Bloomberg 1-3 Month U.S. Treasury Bill Index",
+      "macro_sensitivity": "Directly tracks Fed Funds rate; near-zero duration; no credit risk",
+      "role_in_portfolio": "Dry powder; capital preservation; opportunity cost benchmark; yield anchor",
+      "cma_builder_type": "real-assets",
+      "cma_script_args": "",
+      "web_search_queries": [
+        "Fed funds futures — implied rate in 12 months",
+        "Money market fund AUM (record levels of cash in money market)",
+        "Real yield on cash (BIL yield - CPI)",
+        "BIL yield vs 2Y Treasury (term premium for extending 1 year)"
+      ],
+      "step1_macro_notes": "Cash return equals approximately the 3-month T-bill yield, which tracks the Fed Funds rate closely. Key questions: current 3M T-bill yield (from macro-view.json key_rates.us_3m), Fed cutting/on hold/hiking (monetary_policy.direction), market-implied Fed funds in 12 months. In a cutting cycle, cash yield falls and locking in duration becomes attractive. In a hiking cycle, cash yield rises and is competitive with short bonds.",
+      "step6_focus": "Current yield and real yield, Fed rate path expectations, opportunity cost analysis, role in SAA for elevated cash position",
+      "key_considerations": [
+        "Cash is not 'safe' in real terms. At current CPI levels, even a 4-5% T-bill yield barely covers inflation. Cash is a real-return near-zero asset — it just doesn't lose nominal value.",
+        "The opportunity cost framing. Cash's role in an SAA is as the risk-free benchmark. Every other asset class must justify its expected return premium over cash (the equity risk premium, credit spread, etc.). If cash yields 4.5%, the equity risk premium is the excess over 4.5%.",
+        "$6T+ in money market funds. Record levels of cash on the sidelines represents potential fuel for risk assets when the rate cycle turns. Falling cash yields incentivize reallocation to bonds and equities.",
+        "Drag risk in a cutting cycle. If the Fed cuts 200 bps over 3 years, cash yield falls from ~4.5% to ~2.5%. A 3-year CMA for cash in a cutting cycle should reflect this trajectory, not just today's yield.",
+        "Tactical vs strategic. Strategically, cash is a residual / liquidity buffer. Tactically, elevated cash is a defensive positioning decision. Distinguish between these when writing the portfolio construction implication."
+      ],
+      "data_start_note": "BIL starts May 2007. Note: BIL return was near-zero for 2009-2015 and 2020-2021 when Fed was at zero-lower-bound."
+    },
+    {
+      "slug": "long-treasury",
+      "etf_ticker": "TLT",
+      "etf_name": "iShares 20+ Year Treasury Bond ETF",
+      "category": "Fixed Income — US Treasuries",
+      "benchmark": "ICE U.S. Treasury 20+ Year Bond Index",
+      "macro_sensitivity": "Very high duration (~17Y); strongest recession hedge; most volatile fixed income asset class",
+      "role_in_portfolio": "Tail-risk hedge; maximum duration; recession insurance; high convexity",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {30Y_YIELD} --duration 17.0",
+      "web_search_queries": [
+        "30Y Treasury yield (the benchmark for TLT)",
+        "10Y-30Y slope (term premium on the long end)",
+        "Inflation breakevens (30Y TIPS yield)",
+        "Congressional Budget Office deficit projections (supply driver for long bonds)",
+        "Foreign central bank Treasury purchases"
+      ],
+      "step1_macro_notes": "Long Treasury is the most extreme rate-sensitive asset in the universe. With ~17Y duration: a 100 bps rate rise = ~17% price loss; a 100 bps rate fall = ~17% price gain. In recession: the Fed cuts aggressively, 30Y yields fall, TLT rallies strongly (historically +20-30%). In late-cycle/hiking: TLT is the worst performer. The 2022 TLT drawdown was ~40%.",
+      "step6_focus": "Rate scenario analysis (100 bps move), convexity benefit in recession, current starting yield level",
+      "key_considerations": [
+        "Starting yield matters enormously. When 30Y yields were 1.5% (2021), TLT offered terrible risk/reward. At 4.5%+, the starting yield provides meaningful income and cushion. The current yield level is the most important input.",
+        "TLT is portfolio insurance, not just yield. Its primary value is in tail-risk hedging. In a genuine recession, TLT can generate 20-40% returns, offsetting equity losses.",
+        "The 2022 reset. TLT lost ~40% in 2022 — the worst year for long bonds in modern history. This reset has brought TLT back to fair-to-attractive valuations from a yield perspective.",
+        "Convexity. Long bonds have positive convexity: price appreciation accelerates as yields fall. In a panic flight-to-safety, TLT can overshoot — this amplifies its value as insurance.",
+        "Supply risk is real. The US fiscal deficit implies structurally elevated Treasury issuance. Without sufficient foreign demand, term premium must rise to clear the market. This is the primary long-term risk to TLT."
+      ],
+      "data_start_note": "TLT starts July 2002"
+    },
+    {
+      "slug": "interm-treasury",
+      "etf_ticker": "IEF",
+      "etf_name": "iShares 7-10 Year Treasury Bond ETF",
+      "category": "Fixed Income — US Treasuries",
+      "benchmark": "ICE U.S. Treasury 7-10 Year Bond Index",
+      "macro_sensitivity": "Moderate duration risk (~7Y); balances rate risk with diversification benefit",
+      "role_in_portfolio": "Core fixed income; balanced rate risk and diversification benefit",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {10Y_YIELD} --duration 7.5",
+      "web_search_queries": [
+        "Current 10Y Treasury yield",
+        "Inflation expectations (10Y breakeven from TIPS market)",
+        "Term premium estimates (NY Fed ACM term premium)",
+        "Foreign demand for Treasuries (TICS data or recent auctions)"
+      ],
+      "step1_macro_notes": "IEF is sensitive to the 7-10 year part of the yield curve. Key drivers: 10Y Treasury yield direction, inflation expectations (10Y breakeven), term premium changes, global demand for US Treasuries.",
+      "step6_focus": "Inflation expectations impact, equity-bond correlation regime, role in balanced portfolio",
+      "key_considerations": [
+        "The equity-bond correlation regime. Pre-2022, equities and bonds were negatively correlated — bonds were the portfolio shock absorber. Post-2022, this correlation turned positive (both fell). The current state of this relationship is critical for portfolio construction.",
+        "Inflation is the key risk. Intermediate Treasuries are highly exposed to inflation surprises. A 50 bps upside CPI surprise can push 10Y yields 30-50 bps higher and generate a ~3-4% IEF loss.",
+        "Recession hedge. In a genuine recession, long and intermediate Treasuries historically rally 15-25%. This makes them the most important diversifying asset in a downturn.",
+        "Supply dynamics. The US Treasury deficit is large and issuance is elevated. More supply without proportionate demand can push yields higher structurally."
+      ],
+      "data_start_note": "IEF starts July 2002"
+    },
+    {
+      "slug": "short-treasury",
+      "etf_ticker": "SHY",
+      "etf_name": "iShares 1-3 Year Treasury Bond ETF",
+      "category": "Fixed Income — US Treasuries",
+      "benchmark": "ICE U.S. Treasury 1-3 Year Bond Index",
+      "macro_sensitivity": "Low duration risk; high sensitivity to Fed policy (short end of yield curve)",
+      "role_in_portfolio": "Capital preservation; cash-plus return; near-term rate sensitivity hedge",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {2Y_TREASURY_YIELD} --duration 2.0",
+      "web_search_queries": [
+        "Current 2Y Treasury yield (short-end is the key)",
+        "Fed funds futures pricing (next 12 months of Fed cuts/hikes)",
+        "2Y-3M slope (is the very short end inverted?)"
+      ],
+      "step1_macro_notes": "Short treasury is almost entirely driven by Fed policy. Cutting cycle = yields fall, prices rise (positive). Hiking cycle = yields rise, prices fall (modest given low duration). The 2Y yield is the best proxy for Fed policy expectations. Read from macro-view.json: fed_funds_rate, us_3m yield, monetary_policy.direction.",
+      "step6_focus": "Fed policy outlook, comparison to cash (BIL), role as parking space for dry powder",
+      "key_considerations": [
+        "Short treasury vs cash: In a cutting cycle, SHY locks in higher yields for 1-3 years while BIL reprices immediately. In a hiking cycle, cash (BIL) outperforms. The choice between SHY and BIL is a tactical call on Fed direction.",
+        "Minimal price risk. With ~2 year duration, a 100 bps rate shock produces only ~2% price loss. Short treasury is effectively a low-risk, income-generating asset.",
+        "Reinvestment risk. In a cutting cycle, maturing short bonds reinvest at lower yields. Longer-duration bonds lock in higher yields for longer.",
+        "Credit quality is maximal. US Treasuries carry zero credit risk in USD terms. The sole risk is rate/price risk, which is minimal given the short duration."
+      ],
+      "data_start_note": "SHY starts July 2002"
+    },
+    {
+      "slug": "ig-corps",
+      "etf_ticker": "LQD",
+      "etf_name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+      "category": "Fixed Income — IG Credit",
+      "benchmark": "Markit iBoxx USD Liquid Investment Grade Index",
+      "macro_sensitivity": "Moderate duration (~8Y); credit spread sensitivity; benefits from financial stability",
+      "role_in_portfolio": "Core fixed income; yield pickup over Treasuries with manageable credit risk",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {LQD_YTW} --duration 8.5 --oas-spread {IG_OAS}",
+      "web_search_queries": [
+        "Current IG OAS spread (from ICE BofA or FRED database)",
+        "IG spread vs 5Y historical average (tight or wide?)",
+        "Investment grade default rate outlook",
+        "Primary market issuance (heavy IG supply can temporarily widen spreads)"
+      ],
+      "step1_macro_notes": "IG corps have two risk factors: 1) Rate risk (like Treasuries, ~8Y duration). 2) Credit spread risk (smaller than HY but real — especially in recession). Read financial conditions from macro-view.json: ig_spread is the key metric.",
+      "step6_focus": "Spread environment, rate sensitivity, relative value vs Treasuries and HY",
+      "key_considerations": [
+        "OAS spread is the key valuation metric. At sub-100 bps OAS (historically tight), IG corps offer poor risk/reward — you're not being paid for the credit risk. At 150+ bps OAS, the value proposition improves significantly.",
+        "Rate + spread = two-factor risk. IG corps can lose from either rising rates OR widening spreads. In 2022, both happened simultaneously, making IG one of the worst asset classes that year.",
+        "Investment grade defaults are rare but not zero. In deep recessions (2008-09), IG default rates rose to ~0.5-1%. Most of the 'loss' in IG comes from spread widening rather than actual defaults.",
+        "Yield pickup vs Treasuries. The spread over Treasuries is the compensation for credit risk. Compare the current spread premium to the expected loss from defaults to assess whether the carry is adequate."
+      ],
+      "data_start_note": "LQD starts July 2002"
+    },
+    {
+      "slug": "hy-corps",
+      "etf_ticker": "HYG",
+      "etf_name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+      "category": "Fixed Income — HY Credit",
+      "benchmark": "Markit iBoxx USD Liquid High Yield Index",
+      "macro_sensitivity": "High equity-like sensitivity; spread driven; short duration (~4Y); recession risk severe",
+      "role_in_portfolio": "Income maximizer; equity substitute with fixed income seniority; high carry",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {HYG_YTW} --duration 4.0 --oas-spread {HY_OAS}",
+      "web_search_queries": [
+        "Current HY OAS spread (ICE BofA or FRED HY OAS)",
+        "HY OAS vs 5Y average (tight/wide)",
+        "HY default rate (trailing 12M) and outlook",
+        "Covenant quality and leverage levels in HY market",
+        "Fallen angel risk (IG companies being downgraded to HY)"
+      ],
+      "step1_macro_notes": "HY credit is almost equity-like in its regime sensitivity. Expansion: tightest spreads, strong total return. Late-cycle: spread widening begins, be cautious. Recession: spreads blow out 400-800 bps, significant capital loss. Recovery: spreads compress dramatically from wide levels, huge total return. The HY spread from macro-view.json is the most important single reading.",
+      "step6_focus": "Default cycle outlook, spread adequacy (is carry compensating for default risk?), equity vs HY choice",
+      "key_considerations": [
+        "Default risk is the key variable. HY default rates average ~3-4% per year but spike to 10-15% in recessions. Current spread levels relative to historical default rates determine whether HY is attractively priced.",
+        "Short duration = less rate risk. Unlike IG or Treasuries, HY's short duration (~4Y) means rate rises are a smaller headwind. The bigger risk is spread widening from credit deterioration.",
+        "Correlation with equities. HY often moves with equities in risk-off and risk-on periods. In a portfolio that already has significant equity exposure, HY adds less diversification than it appears.",
+        "The carry trap. HY looks attractive when spreads are tight because of high yield. But tight spreads mean you're not being compensated for default risk. Evaluate spread-to-default-rate ratio, not absolute yield.",
+        "Recovery in HY is spectacular. From the bottom of the 2008-09 credit crisis, HY returned +60% in 12 months. EM and HY are the highest-returning assets in early recovery."
+      ],
+      "data_start_note": "HYG starts April 2007"
+    },
+    {
+      "slug": "intl-corps",
+      "etf_ticker": "PICB",
+      "etf_name": "Invesco International Corporate Bond ETF",
+      "category": "Fixed Income — International IG Credit",
+      "benchmark": "S&P International Corporate Bond Index",
+      "macro_sensitivity": "Foreign rate cycle + credit spread + USD/FX direction; similar to BWX but with credit spread",
+      "role_in_portfolio": "International credit diversification; yield pickup over intl-sovereign; FX exposure",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {PICB_YTW} --duration 7.0",
+      "web_search_queries": [
+        "European IG credit spread levels",
+        "Global corporate credit conditions",
+        "DXY trend (FX driver for unhedged international bonds)",
+        "Major corporate issuance trends in European bond markets"
+      ],
+      "step1_macro_notes": "PICB adds credit spread risk on top of intl-sovereign's rate and FX risk. In a global credit expansion, international IG corps benefit from both spread compression and FX tailwinds (if USD weakens).",
+      "step6_focus": "Role as intl-sovereign + credit spread; FX exposure; comparison to domestic IG",
+      "key_considerations": [
+        "PICB is a niche asset class. It's the least liquid and least data-rich of the 18 asset classes. Historical data starts only 2010. Be conservative in interpretation.",
+        "Double diversification claim is limited. The combination of FX + credit spread + rate risk sounds like diversification, but in stress periods all three factors can move against you simultaneously (risk-off sells everything).",
+        "Smaller allocation recommended. Given the complexity and lower liquidity, this is typically a small satellite position (1-3%) in an SAA framework.",
+        "European corporate fundamentals matter. European companies are more levered than US peers on average, and European banks are significant issuers. Bank regulatory risk is relevant."
+      ],
+      "data_start_note": "PICB starts June 2010. Note the shorter history."
+    },
+    {
+      "slug": "intl-sovereign-bonds",
+      "etf_ticker": "BWX",
+      "etf_name": "SPDR Bloomberg International Treasury Bond ETF",
+      "category": "Fixed Income — International Sovereign",
+      "benchmark": "Bloomberg Global Treasury ex-US Index",
+      "macro_sensitivity": "Foreign rate cycle + USD/FX direction; hedged vs unhedged changes risk profile materially",
+      "role_in_portfolio": "International rate exposure; diversification from US rates; currency diversification",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {BWX_YTW} --duration 7.5",
+      "web_search_queries": [
+        "ECB policy outlook and current European bond yields (German Bund 10Y)",
+        "BOJ policy — any further normalization from ultra-loose policy?",
+        "DXY trend (falling USD = tailwind for BWX returns)",
+        "UK Gilt yields and BOE policy"
+      ],
+      "step1_macro_notes": "BWX holds government bonds from developed countries outside the US (primarily Europe, Japan, UK, Canada). BWX is unhedged — USD strength is a direct return headwind. European/Japanese yields are generally lower than US — carry is lower. Policy divergence: ECB and BOJ may be on different cycles than the Fed.",
+      "step6_focus": "Yield differential vs US Treasuries, currency impact, global rate cycle divergence",
+      "key_considerations": [
+        "Unhedged currency exposure is significant. BWX provides FX diversification — this is both the risk and the potential return source. A weakening USD can add 3-5% to BWX returns; a strengthening USD deducts the same.",
+        "Yield disadvantage. European and Japanese government bonds typically yield less than US Treasuries. The total return attractiveness depends heavily on FX and duration appreciation.",
+        "BOJ normalization. Japan represents ~20-25% of BWX. If the BOJ continues to normalize from ultra-loose policy (reducing yield curve control), Japanese bond prices could fall significantly — a headwind for BWX.",
+        "European fiscal fragmentation risk. Peripheral European spreads (Italy, Spain) vs German Bunds can widen in stress. BWX holds some peripheral exposure."
+      ],
+      "data_start_note": "BWX starts October 2007"
+    },
+    {
+      "slug": "usd-em-debt",
+      "etf_ticker": "EMB",
+      "etf_name": "iShares JP Morgan USD Emerging Markets Bond ETF",
+      "category": "Fixed Income — EM Credit",
+      "benchmark": "JP Morgan EMBI Global Core Index",
+      "macro_sensitivity": "EM sovereign credit risk; US rate risk (USD-denominated, ~7Y duration); no FX risk from EM currencies",
+      "role_in_portfolio": "High-yield fixed income with EM credit premium; yield pickup with manageable FX structure",
+      "cma_builder_type": "fixed-income",
+      "cma_script_args": "--yield-to-worst {EMB_YTW} --duration 7.0 --oas-spread {EM_SPREAD}",
+      "web_search_queries": [
+        "JP Morgan EMBI spread (current EM sovereign spread)",
+        "EM default outlook (which countries are at risk?)",
+        "IMF/World Bank EM growth forecasts",
+        "DXY trend (strong USD increases EM debt service burden)",
+        "Net EM capital flows (inflows/outflows)"
+      ],
+      "step1_macro_notes": "EMB is USD-denominated — there is no direct EM FX risk. But EM sovereign credit quality is the key variable. EM countries borrow in USD; when USD strengthens, their debt burden increases. Rising US rates make EM debt less competitive vs US bonds (capital outflows from EM). The EM spread (macro-view.json key_rates.em_spread) is the key credit signal.",
+      "step6_focus": "EM sovereign credit quality, US rate sensitivity, differentiation from local-currency EM debt",
+      "key_considerations": [
+        "USD-denominated removes local FX risk but adds USD strength risk indirectly. EM countries with USD revenues (commodity exporters) handle strong USD better than import-dependent countries.",
+        "Country concentration matters. The EMBI can be concentrated in a few large issuers (Mexico, Brazil, Indonesia, Saudi Arabia). Political changes in any major issuer can drive EMB significantly.",
+        "Contagion risk. EM credit crises tend to spread. A default by one EM country can widen spreads across the entire universe as investors sell indiscriminately.",
+        "Better carry than IG, less volatile than local-currency EM. EMB offers a solid carry pickup over IG corps with more stable returns than local-currency EM bond funds. It's a balanced EM fixed income exposure.",
+        "IMF support reduces tail risk. Many EM sovereigns have IMF backstops or precautionary credit lines. This reduces the probability of outright default for investment-grade EM sovereigns."
+      ],
+      "data_start_note": "EMB starts December 2007"
+    }
+  ]
+}

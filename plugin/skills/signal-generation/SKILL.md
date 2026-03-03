@@ -14,12 +14,12 @@ Produce a standardized `signals.json` file for each asset class capturing four s
 ## Contract
 
 **Inputs:**
-- `.analysis/saa/{DATE}/macro/macro-view.json` — current macro regime
-- `.data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return series
+- `.db/analysis/assetclass/{DATE}/macro/macro-view.json` — current macro regime
+- `.db/data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return series
 - Web search for sentiment and valuation data specific to each asset class
 
 **Outputs:**
-- `.analysis/saa/{DATE}/asset-classes/{slug}/signals.json`
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/signals.json`
 
 ---
 

@@ -26,7 +26,7 @@ Set `SAA_DATE={DATE}`.
 
 Check that monthly return files exist for all 18 slugs:
 ```
-.data/saa/{DATE}/prices/{slug}-monthly.json
+.db/data/saa/{DATE}/prices/{slug}-monthly.json
 ```
 
 Report how many are present. If fewer than 16 are present, print a warning and ask the user to confirm before continuing. If fewer than 10 are present, halt with an error.
@@ -50,7 +50,7 @@ The agent will:
 
 ### Step 4 — Print Summary
 
-Read `.analysis/saa/{DATE}/covariance/output/covariance-summary.json` and print:
+Read `.db/analysis/assetclass/{DATE}/covariance/output/covariance-summary.json` and print:
 
 ```
 COVARIANCE MATRIX — {DATE}
@@ -66,12 +66,12 @@ Key correlations (Ledoit-Wolf):
   US Large Cap — Gold:          {corr:.2f}
   US Large Cap — Commodities:   {corr:.2f}
 
-Output: .analysis/saa/{DATE}/covariance/
+Output: .db/analysis/assetclass/{DATE}/covariance/
 ```
 
 ## Output Files
 
-All files written to `.analysis/saa/{DATE}/covariance/output/`:
+All files written to `.db/analysis/assetclass/{DATE}/covariance/output/`:
 
 | File | Description |
 |------|-------------|
@@ -85,7 +85,7 @@ All files written to `.analysis/saa/{DATE}/covariance/output/`:
 
 ## Notes
 
-- `covariance-ledoit-wolf.json` is the primary input for the strategy-saa plugin's MVO
+- `covariance-ledoit-wolf.json` is the primary input for the pm-saa plugin's MVO
 - The common analysis period is determined by the overlap of all available monthly return series (~2010 onward for the full 18-slug set)
 - Crisis threshold defaults to –3% monthly SPY return; override with `CRISIS_THRESHOLD` env var
 - EWMA lambda defaults to 0.97; this is standard RiskMetrics for monthly data

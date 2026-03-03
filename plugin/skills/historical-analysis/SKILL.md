@@ -18,10 +18,10 @@ Fetch daily ETF price history from FMP, compute monthly return series, and produ
 - `SAA_DATE` env var (format `YYYYMMDD`, defaults to today)
 
 **Outputs:**
-- `.data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return time series per asset class
-- `.data/saa/{DATE}/prices/{slug}-daily.json` — raw daily price history (optional cache)
-- `.analysis/saa/{DATE}/asset-classes/{slug}/historical-stats.json`
-- `.analysis/saa/{DATE}/asset-classes/{slug}/correlation-row.json`
+- `.db/data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return time series per asset class
+- `.db/data/saa/{DATE}/prices/{slug}-daily.json` — raw daily price history (optional cache)
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/historical-stats.json`
+- `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/correlation-row.json`
 
 ---
 
@@ -190,15 +190,15 @@ Run `compute_historical_stats()` from `common.py` using the full available month
 
 ## Caching Policy
 
-- If `.data/saa/{DATE}/prices/{slug}-monthly.json` already exists and is non-empty, skip re-fetching for that slug.
+- If `.db/data/saa/{DATE}/prices/{slug}-monthly.json` already exists and is non-empty, skip re-fetching for that slug.
 - Scripts check for cached files before making API calls.
-- Force re-fetch by deleting the `.data/saa/{DATE}/prices/` directory.
+- Force re-fetch by deleting the `.db/data/saa/{DATE}/prices/` directory.
 
 ---
 
 ## Analysis Report Template (analysis.md)
 
-Each asset class agent writes a 13-section analysis.md to `.analysis/saa/{DATE}/asset-classes/{slug}/analysis.md`:
+Each asset class agent writes a 13-section analysis.md to `.db/analysis/assetclass/{DATE}/asset-classes/{slug}/analysis.md`:
 
 1. **Executive Summary** — 3-bullet investment case
 2. **Asset Class Profile** — slug, ticker, category, description

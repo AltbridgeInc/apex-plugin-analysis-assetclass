@@ -7,16 +7,16 @@ description: Full covariance matrix estimation methodology using four estimators
 
 ## Purpose
 
-Estimate the 18×18 covariance matrix for all asset classes using multiple estimation methods. The covariance matrix is the key input for mean-variance optimization and risk decomposition in the strategy-saa plugin.
+Estimate the 18×18 covariance matrix for all asset classes using multiple estimation methods. The covariance matrix is the key input for mean-variance optimization and risk decomposition in the pm-saa plugin.
 
 ---
 
 ## Contract
 
 **Inputs:**
-- `.data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return series for all 18 slugs
+- `.db/data/saa/{DATE}/prices/{slug}-monthly.json` — monthly return series for all 18 slugs
 
-**Outputs (6 JSON files to `.analysis/saa/{DATE}/covariance/output/`):**
+**Outputs (6 JSON files to `.db/analysis/assetclass/{DATE}/covariance/output/`):**
 1. `covariance-ledoit-wolf.json` — primary estimator (recommended for optimization)
 2. `covariance-ewma.json` — exponentially weighted (recent-heavy)
 3. `covariance-crisis.json` — regime-conditional: only crisis months
@@ -235,7 +235,7 @@ cov_pd = eigvecs @ np.diag(eigvals) @ eigvecs.T
 
 ## Covariance Narrative Report
 
-`compute-covariance.py` also writes a brief `.analysis/saa/{DATE}/covariance/covariance-report.md` summarizing:
+`compute-covariance.py` also writes a brief `.db/analysis/assetclass/{DATE}/covariance/covariance-report.md` summarizing:
 - Period covered
 - Crisis vs normal period split
 - Key correlation findings (e.g., equity-bond diversification in current period)
@@ -248,5 +248,5 @@ cov_pd = eigvecs @ np.diag(eigvals) @ eigvecs.T
 
 - The covariance-builder is the last step in the pipeline (runs after all 18 AC agents)
 - The crisis/normal split threshold of –3% on SPY can be adjusted via env var `CRISIS_THRESHOLD` (default: –0.03)
-- The covariance matrix is consumed by the strategy-saa plugin for MVO; pass the Ledoit-Wolf matrix as the primary input
+- The covariance matrix is consumed by the pm-saa plugin for MVO; pass the Ledoit-Wolf matrix as the primary input
 - EWMA is best for short-term risk management overlays; Ledoit-Wolf is best for 3-year optimization

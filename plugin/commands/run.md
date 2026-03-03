@@ -1,5 +1,5 @@
 ---
-description: "Run the full asset class analysis pipeline: macro regime → all 18 asset classes → covariance matrix. Produces a complete SAA data package for the strategy-saa plugin."
+description: "Run the full asset class analysis pipeline: macro regime → all 18 asset classes → covariance matrix. Produces a complete SAA data package for the pm-saa plugin."
 argument-hint: "[--date YYYYMMDD]"
 ---
 
@@ -133,15 +133,15 @@ CAPITAL MARKET ASSUMPTIONS (3-Year Nominal):
   commodities           5.5%   21.4%   0.12    neutral
   cash                  4.3%    0.2%      —    neutral
 
-Output: .analysis/saa/{DATE}/
+Output: .db/analysis/assetclass/{DATE}/
 
-Next step: /strategy-saa:optimize --date {DATE}
+Next step: /pm-saa:optimize --date {DATE}
 ```
 
 ## Output Structure
 
 ```
-.analysis/saa/{DATE}/
+.db/analysis/assetclass/{DATE}/
 ├── macro/
 │   ├── macro-view.json
 │   └── macro-regime.md
